@@ -8,12 +8,12 @@ The probes use IP protocol 47 and GREv0 with an experimental payload type. They 
 
 ## One-line install and run
 
-From a root Bash shell on AlmaLinux, RHEL, Ubuntu, or Debian, replace `OWNER` and `COMMIT_SHA` with the repository owner and the full 40-character commit ID. `curl` must already be available. The installer installs missing dependencies, verifies the downloaded Python file against its pinned SHA-256, and saves an automatically named text report in the current directory.
+From a root Bash shell on AlmaLinux, RHEL, Ubuntu, or Debian, replace the two documentation IP addresses in the command with your own server addresses. `curl` must already be available. The installer installs missing dependencies, verifies the downloaded Python file against its pinned SHA-256, and saves an automatically named text report in the current directory.
 
 On the Iran endpoint:
 
 ```bash
-(set -o pipefail; base=https://raw.githubusercontent.com/OWNER/gre-link-check/COMMIT_SHA; curl -fsSL "$base/install.sh" | bash -s -- "$base" iran --iran-ip 192.0.2.10 --foreign-ip 198.51.100.20)
+(set -o pipefail; base=https://raw.githubusercontent.com/mmparvand/gre-link-check/1cf505ca040209d3cae83023d1759ad601eee983; curl -fsSL "$base/install.sh" | bash -s -- "$base" iran --iran-ip 192.0.2.10 --foreign-ip 198.51.100.20)
 ```
 
 On the foreign endpoint, use the same command with `foreign` in place of `iran`. On the parent host, use `mother --interface WAN_INTERFACE` in place of `iran`. Start the parent capture first and the endpoint tests within a few seconds of one another.
